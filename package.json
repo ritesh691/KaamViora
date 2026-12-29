@@ -1,0 +1,38 @@
+{
+  "name": "kaamviora",
+  "version": "24.0.0",
+  "description": "Bilingual cooperative marketplace for household and community services. Student demo using fictional data.",
+  "homepage": "https://ritesh-kaamviora.vercel.app/",
+  "engines": { "node": ">=24" },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "build:demo": "node portfolio/build.mjs",
+    "test:demo": "node portfolio/check.mjs && node portfolio/contrast.mjs && node portfolio/.pricing.mjs",
+    "start": "node server.js",
+    "test": "node --test tests/api.js tests/access.js tests/registry.js tests/release24.js",
+    "test:postgres": "node tests/migrate.js",
+    "test:load": "node tests/load.js",
+    "test:registry": "node --test tests/registry.js && node tests/registry-ui.js",
+    "test:community": "node tests/community-ui.js",
+    "test:cart": "node tests/cart-ui.js",
+    "test:all": "node tests/all.js",
+    "test:pwa": "node tests/pwa.js",
+    "walkthrough": "node tests/walkthrough.js",
+    "test:access": "node --test tests/access.js && node tests/access-ui.js",
+    "ui": "node tests/browser.js"
+  },
+  "dependencies": {
+    "express": "4.22.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "vite": "6.4.3",
+    "postcss": "8.5.26",
+    "tailwindcss": "3.4.19"
+  }
+}
