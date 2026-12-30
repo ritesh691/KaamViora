@@ -1,0 +1,77 @@
+.riverFilm {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 48%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #0002 21%,
+    #0005 36%,
+    #000e 62%,
+    #000 83%
+  );
+}
+.filmControls {
+  position: absolute;
+  bottom: 20px;
+  right: 22px;
+  color: white;
+}
+.filmControls button {
+  min-height: 42px;
+  border-radius: 40px;
+  padding: 0 14px;
+  background: #0d101dcc;
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #ffffff63;
+}
+.filmControls button:hover,
+.filmControls button:focus-visible {
+  background: var(--paint-103e36, #103e36);
+  border-color: white;
+}
+.filmCredits img {
+  width: 100%;
+  border-radius: 14px;
+}
+.filmCredits a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+.swatch img {
+  mask-image: linear-gradient(90deg, transparent, black 64%);
+}
+@media (max-width: 850px) {
+  .filmControls {
+    bottom: 13px;
+    right: 13px;
+  }
+  .filmControls button {
+    font-size: 11px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 650px) {
+  .manor .heroText {
+    padding-bottom: clamp(184px, 51vw, 255px);
+  }
+  .riverFilm {
+    width: 100%;
+    height: clamp(228px, 63vw, 320px);
+    object-position: 78% 50%;
+    mask-image: linear-gradient(transparent, #0002 20%, #000 46%);
+  }
+  .filmControls {
+    left: 13px;
+    right: auto;
+  }
+}

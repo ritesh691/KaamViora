@@ -1,0 +1,28 @@
+.brand .brandMark {display:block;width:39px;height:auto;margin-right:7px;}
+.brand[lang="en"] {font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:-.048em;font-weight:750;line-height:1.2;}
+footer .brand .brandMark {width:30px;}
+@media(max-width:1100px){.brand .brandMark{width:33px;margin-right:5px}}
+@media(max-width:440px){.brand .brandMark{width:30px;margin-right:4px}}
+@media(max-width:370px){.brand .brandMark{width:26px;margin-right:3px}}
+/* Hindi needs space above and below the headline for matras. */
+html[lang="hi"], [lang="hi"].vioraBox, .vioraTurn[lang="hi"], .tour[lang="hi"] {
+  --ui:"Nirmala UI","Noto Sans Devanagari","Mangal","Segoe UI",sans-serif;
+  font-family:var(--ui);line-height:1.6;
+}
+:is(h1,h2,h3,h4,b,strong,button,label,summary,small,input,p,select,span):lang(hi) {letter-spacing:normal;}
+html[lang="hi"] :is(h2,h3,.labIntro h1), .tour:lang(hi) h3 {line-height:1.44;letter-spacing:0;}
+html[lang="hi"] .manor h1 {line-height:1.31;font-weight:700;font-size:clamp(38px,4vw,57px);letter-spacing:0;}
+html[lang="hi"] .manor .kicker {letter-spacing:0;font-size:14px;}
+html[lang="hi"] .manor p {line-height:1.68;}
+html[lang="hi"] .labIntro>span {letter-spacing:0;font-size:13px;}
+html[lang="hi"] .labTrack small,html[lang="hi"] .labNumbers>small {font-size:12px;line-height:1.55;}
+html[lang="hi"] .top nav button {line-height:1.45;}
+.vioraTurn:lang(hi) .botBubble,.vioraBox:lang(hi) .botBubble {font-size:15px;line-height:1.65;letter-spacing:normal;}
+.vioraBox:lang(hi) :is(h2,h3,strong,small,.vAction) {letter-spacing:normal;line-height:1.5;}
+@media(max-width:800px){
+  html[lang="hi"] .manor h1 {font-size:clamp(29px,8.8vw,42px)}
+  html[lang="hi"] .labTrack small {font-size:11px}
+  html[lang="hi"] .top nav button {font-size:11px}
+  html[lang="hi"] .labIntro h1 {font-size:24px}
+}
+@media(max-width:370px){html[lang="hi"] .top nav button {font-size:10px}}
