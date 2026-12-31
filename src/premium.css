@@ -1,0 +1,243 @@
+/* Shared typography and navigation for the market and saved desks */
+html:not(.kvNight)[data-look=evening]{--ink:#102c40;--deep:#08273b;--teal:#08655e;--muted:#546c79;--paper:#f6f8f9;--gold:#ffc261}
+body{font-variant-numeric:tabular-nums}
+:where(.regPage,.frontPage) :focus-visible{outline:3px solid #d87c21;outline-offset:4px}
+header .top nav button[aria-current=page]{box-shadow:inset 0 -3px var(--gold)}
+header .top .wordmark .kvTheme{order:3}
+.frontPage .hero.manor{background-color:var(--deep);border-radius:0 0 34px 34px;isolation:isolate}
+.frontPage .manor .riverFilm,.frontPage .manor:after{border-radius:inherit}
+.frontPage .manor .heroText{padding-top:clamp(44px,4.4vw,78px);padding-bottom:78px}
+.frontPage .manor h1:lang(en){font-family:Georgia,'Times New Roman',serif;font-size:clamp(54px,5.9vw,91px);font-weight:500;letter-spacing:-.052em;line-height:.99;margin:20px 0 18px}
+.frontPage .manor h1 em:lang(en){font:italic 1em/.99 Georgia,serif;letter-spacing:-.062em;color:#ffce85}
+.frontPage .manor .kicker{font-weight:650;letter-spacing:.16em}
+.frontPage .manor .serviceSearch{border:1px solid #ffffffc2;box-shadow:0 10px 36px #04152138;border-radius:19px}
+.frontPage .manor .serviceSearch>.primary{border-radius:14px}
+.frontPage .manor .filmControls{bottom:64px}
+.frontPage .benefits{margin:-33px auto 0;position:relative;z-index:2;width:calc(100% - 2 * var(--gutter));border:1px solid #9bb0ba44;border-radius:20px;padding:0 8px;height:82px;box-shadow:0 8px 28px #1024370c,0 2px 4px #10243706}
+.frontPage .hero.manor:has(.serviceSearch [aria-expanded=true],.serviceSearch [role=listbox]){z-index:4}
+.frontPage .benefits button{font-weight:600;border-radius:14px}
+.frontPage .benefits button>svg:first-child{background:var(--soft);padding:8px;width:38px;height:38px;border-radius:13px}
+.frontPage #services{margin-top:40px}
+.frontPage .category .service{background:radial-gradient(ellipse 70% 115% at 97% 95%,var(--tint),transparent 94%),white;border:1px solid #a2b7c344;box-shadow:0 5px 12px #0d243a05}
+.frontPage .category .service:hover{box-shadow:0 15px 30px #18394a14}
+.frontPage .category .service .sketch{filter:drop-shadow(0 9px 7px #17355112)}
+.frontPage .serviceHeading h2:lang(en),.frontPage .collection h2:lang(en){font:normal clamp(28px,2.6vw,40px)/1.2 Georgia,serif;letter-spacing:-.045em}
+.frontPage .luxeSwitch,.luxeSwitch>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.frontPage .luxeSwitch{margin:32px var(--gutter);padding:20px 25px;border:1px solid #9eb4bd55;background:var(--soft);border-radius:22px}
+.luxeSwitch>div:first-child{align-items:start;flex-direction:column;gap:4px}
+.luxeSwitch a:first-child{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:650}
+.luxeSwitch>div:first-child a{color:var(--ink);font-size:18px}
+.luxeSwitch .rTools{margin:0;padding:0}
+.luxeSwitch small{color:var(--muted)}
+.kvNight .luxeSwitch{background:#183347}
+.kvNight .luxeSwitch>div:first-child a{color:#eee}
+.kvNight .frontPage .benefits button>svg:first-child{background:#163853}
+.kvLoad.shine{width:min(90vw,880px);margin:15vh auto;display:grid;align-content:start;gap:18px;text-align:center}
+.kvLoad.shine::after,.kvLoad.shine::before{content:"";height:110px;border-radius:24px;background:linear-gradient(110deg,#6092af15 35%,#81a5bd33,#6092af15 65%);background-size:200% 100%;animation:shine 1.4s infinite}
+@keyframes shine{to{background-position:-200% 0}}
+@media(max-width:960px){
+ .frontPage .benefits button>svg:first-child{width:25px;height:25px;padding:3px;background:none}
+ .frontPage .benefits button{font-size:12px;gap:6px}
+ .frontPage .luxeSwitch{justify-content:center;text-align:center}
+ .luxeSwitch>div:first-child{align-items:center}
+}
+@media(max-width:700px){
+ .frontPage .manor .heroText{padding-top:30px;padding-bottom:clamp(188px,54vw,259px)}
+ .frontPage .manor .filmControls{bottom:32px;right:16px;left:auto}
+ .frontPage .manor h1:lang(en){font-size:clamp(41px,11.8vw,64px);line-height:1.04;margin:16px 0}
+ .frontPage .manor .kicker{letter-spacing:.1em}
+ .frontPage .benefits{margin-top:-19px;min-height:100px;padding:2px 5px;border-radius:16px}
+ .frontPage .benefits button{padding-left:8px;font-size:clamp(10px,2.9vw,13px)}
+ .frontPage .benefits button>svg:last-child{display:none}
+ .frontPage #services{margin-top:24px}
+ .frontPage .serviceHeading h2:lang(en){font-size:clamp(19px,5.4vw,25px)}
+ .frontPage .luxeSwitch{padding:18px 12px}
+}
+@media(max-width:380px){.frontPage .benefits button>svg:first-child{width:20px;height:20px;padding:1px}}
+
+
+/* Saved workspace */
+.regPage.accessPage{background:radial-gradient(ellipse 90% 560px at top,#e5eff3 0,transparent 100%),#f4f7f8;min-height:100vh}
+.regPage .acHead{max-width:1140px}
+.regPage .rTools{margin:8px auto 22px}
+.regPage .regDesk{gap:15px}
+.regPage .regBanner{padding:6px 3px;background:none;border:0;box-shadow:none;overflow:visible;border-radius:0}
+.regPage .regBanner::before{display:none}
+html:not(.kvNight) .regPage .regBanner button.outline{background:white;color:#123a50}
+html:not(.kvNight) .regPage .regBanner button.outline:hover{background:#e1f1f1;color:#035d54}
+.kvNight .regPage .regBanner button.outline{background:#1b4058;color:white}
+html:not(.kvNight) .regPage .regBanner :is(span,h1){color:#10364b}
+.regPage .regBanner h1:lang(en){font:500 clamp(34px,4vw,54px)/1 Georgia,serif;letter-spacing:-.05em;margin:8px 0}
+.regPage .regBanner .outline,.regPage .concierge .outline{color:#164460;border:1px solid #c4d7df;background:white}
+.regPage .regPanel,.regPage .spInbox{border:1px solid #96aeba40;box-shadow:0 4px 15px #09324b05;border-radius:19px}
+.luxeNav,.concierge,.concierge>div,.memberHero button,.memberPass>div,.dTop,.dFoot form,.dWorker{display:flex;gap:12px;align-items:center}
+.svReserve details.pNote[open]+button.primary{display:none}
+.luxeNav{flex-wrap:wrap;gap:6px}
+.luxeNav button,.luxeNav small{display:inline-flex;align-items:center;gap:5px;background:transparent;font-weight:600;font-size:13px;padding:10px;color:#235577;border-radius:12px;min-height:40px}
+.luxeNav button:hover{background:#ddebef;color:#0c4451}
+.luxeNav small{margin-left:auto}
+.luxeNav small:before{content:"";width:8px;height:8px;border-radius:50%;background:#c58b3e}
+.luxeNav small.connected:before{background:#108573;box-shadow:0 0 0 4px #15958415}
+.memberHero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;padding:clamp(20px,3vw,36px);background:radial-gradient(ellipse at 85% 20%,#236667,transparent 60%),#0c3049;color:white;border-radius:25px;align-items:center}
+.memberHero section>span{letter-spacing:.14em;font-size:12px;font-weight:650;color:#f8d59b}
+.regPage .memberHero h2{color:white;font:500 clamp(27px,3.2vw,42px)/1.2 Georgia,'Nirmala UI',serif;margin:12px 0}
+.regPage .memberHero p,.regPage .memberHero small{color:#daebef;margin:9px 0}
+.regPage .memberHero button{background:#ffce88;color:#10334b!important;font-weight:700;padding:12px 17px;border-radius:14px;margin-top:20px}
+.memberPass{display:grid;gap:12px;background:linear-gradient(130deg,#ffffff1f,#ffffff08),radial-gradient(circle at 115% 120%,#acdcca30 35%,transparent 35.5%,transparent 47%,#e6efe720 47.5%,transparent 48%);border:1px solid #c7e6e768;padding:22px;border-radius:20px;box-shadow:0 15px 34px #031c261f}
+.memberPass>div{font-weight:650}
+.memberPass strong{font-size:22px}
+.memberPass progress{width:100%;height:9px;accent-color:#ffcc82}
+.concierge{background:#e2f3ef;justify-content:space-between;padding:18px 23px;border-radius:19px;color:#125854}
+.concierge small,.dTop small{display:block;margin-top:4px}
+.concierge button{white-space:nowrap}
+.regPage .luxePanel summary svg{width:19px;height:19px;vertical-align:middle;margin-right:7px}
+.regPage details.regPanel:not([open]){padding:18px 24px}
+.regPage .luxePanel summary{cursor:pointer;font-weight:650;line-height:1.65}
+.luxePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.luxePair section{background:#95b7cc10;border-radius:18px;padding:18px}
+.luxePanel label,.deskGuide label{display:grid;gap:6px;margin:9px 0}
+.luxePanel input,.luxePanel select,.deskGuide select,.deskGuide input{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:12px;border:1px solid #b8ccd8;border-radius:12px;color:inherit;background:transparent;font:inherit}
+.regPage .luxePanel button{margin:5px 4px 4px 0}
+.luxePanel button[aria-pressed=true]{background:#d0f5e9;color:#135346}
+.regPage .luxeProgress>div{display:flex;align-items:center;gap:0;width:100%}
+.luxeProgress button{flex:1;position:relative;display:grid;place-items:center;height:46px;background:none;color:#456378}
+.luxeProgress button:before{content:"";position:absolute;inset:calc(50% - 1px) 0 auto;height:2px;background:#dce6eb}
+.luxeProgress button:first-child:before{left:50%}
+.luxeProgress button:last-child:before{right:50%}
+.luxeProgress button i{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;font-style:normal;font-weight:650;background:#e9f0f4;z-index:1;color:#274960}
+.luxeProgress button.past i,.luxeProgress button.past:before{background:#137464;color:#fff}
+.luxeProgress button[aria-pressed=true] i{box-shadow:0 0 0 4px #a5ded1}
+.deskGuide{box-sizing:border-box;width:min(94vw,550px);margin:auto 3vw auto auto;height:min(92dvh,770px);max-height:96dvh;border:0;border-radius:24px;padding:0;overflow:hidden;color:#133b55}
+.deskGuide[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.deskGuide::backdrop{background:#031c2c99;backdrop-filter:blur(3px)}
+.dTop{background:#103850;color:white;padding:18px 22px}
+.dTop b{font-size:21px}
+.dTop>div,.dFoot input{flex:1}
+.regPage .dTop small{color:#c4ece3}
+.dTop button,.dFoot form button{background:#236078;color:white;padding:11px;border-radius:13px}
+.dBody{padding:20px;overflow:auto;overscroll-behavior:contain;line-height:1.55}
+.dQuestion,.dAnswer{padding:13px 17px;max-width:91%;width:fit-content;border-radius:18px;white-space:pre-line;margin:12px 0;overflow-wrap:anywhere}
+.dQuestion{margin-left:auto;background:#0a655e;color:white;border-bottom-right-radius:4px}
+.dAnswer{background:#eaf2f7;color:#122f43;border-bottom-left-radius:4px}
+.dWorker{justify-content:space-between;border-bottom:1px solid #acc8d069;flex-wrap:wrap;padding:10px 0}
+.dFoot{padding:16px;border-top:1px solid #becfd9}
+.dFoot form{margin-bottom:8px}
+.dFoot small{display:block}
+.kvNight .regPage.accessPage,.kvNight .deskGuide{background:#0e2234;color:white}
+.kvNight .concierge{background:#17394a;color:#cefff3}
+.kvNight .regPage .luxeNav :is(button,small){color:#cae6f4}
+.kvNight .regPage .deskGuide .dAnswer{background:#193e55;color:#f1f7fa}
+.kvNight .deskGuide select option{background:#12334b;color:white}
+.kvNight .luxeNav button:hover,.kvNight .regPage .dBody .pChips button{background:#163c53}
+.kvNight .memberPass{background:#13374e}
+.kvNight .regPage .luxeProgress button{background:none}
+.regPage :is(.regPanel,.svJobs,.regBody){scroll-margin-top:20px}
+@media(max-width:700px){
+ .luxePair,.memberHero{grid-template-columns:minmax(0,1fr);gap:14px}
+ .memberPass{padding:16px;gap:7px}
+ .luxeNav{flex-wrap:wrap;max-width:100%;gap:3px}
+ .luxeNav button,.luxeNav small{padding:7px 6px;min-height:38px}
+ .luxeNav small{margin-left:0}
+ .luxeNav>*{flex-shrink:0}
+ .concierge{flex-wrap:wrap;padding:16px}
+ .concierge>div>svg{flex-shrink:0}
+ .regPage .regBanner .regActions{flex-wrap:wrap}
+ .deskGuide{margin:auto;width:96vw;height:94dvh}
+ .dBody{padding:14px}.dTop{padding:14px}.dFoot{padding:10px}
+ .regPage .dBody .regFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .regPage .luxePanel button{white-space:normal;max-width:100%;height:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .regPage .regPanel,.memberHero,.deskGuide[open]{animation:rise .35s ease-out}
+ .frontPage :is(.category .service,.luxeSwitch a),.regPage button{transition:background-color .18s,box-shadow .2s,transform .2s}
+ .regPage button:active{transform:scale(.98)}
+ @keyframes rise{from{opacity:.5;transform:translateY(6px)}}
+}
+@media(prefers-reduced-motion:reduce){.kvLoad.shine:before,.kvLoad.shine:after{animation:none}}
+
+
+.frontPage .costStudio{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(20px,7vw,96px);margin:46px auto 0;width:min(calc(100% - var(--gutter)*2),1232px);padding:clamp(22px,4vw,54px);border-radius:30px;background:radial-gradient(ellipse at 94% 22%,#156760,transparent 65%),#0b2c44;color:white}
+.costStudio>div>span,.costStudio button,.costPick,.costStudio aside>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.costStudio>div>span{color:#ffcf89;font-weight:650;font-size:14px}
+.frontPage .costStudio h2{font:500 clamp(31px,3.3vw,48px)/1.15 Georgia,'Nirmala UI',serif;color:white;letter-spacing:-.03em;margin:18px 0 25px}
+.costStudio select,.costStudio button{background:#ffffff10;border:1px solid #ffffff69;color:white;font-weight:550;padding:12px 16px;border-radius:14px;min-height:46px;max-width:100%}
+.costStudio select option{color:#0d3046;background:white}
+.costStudio label{display:grid;gap:12px;margin:24px 0 14px}
+.costStudio input{width:100%;accent-color:#ffca80;cursor:pointer}
+.frontPage .costStudio small{display:block;color:#cbdee6;line-height:1.55}
+.costStudio aside{background:#ffffff0e;border:1px solid #ffffff3d;border-radius:22px;padding:clamp(16px,2vw,32px)}
+.costStudio aside>div{justify-content:space-between;margin-bottom:13px}
+.costStudio aside>div:last-of-type{border-top:1px solid #ffffff42;padding-top:18px;margin-top:17px}
+.costStudio strong{font:normal 33px Georgia,serif}
+.costStudio aside button,.costStudio button[aria-pressed=true]{background:#ffca80;color:#0c2c42;border-color:transparent;justify-content:center}
+.costStudio aside button{width:100%;font-weight:700}
+.costStudio button:hover{box-shadow:0 0 0 3px #fff5}
+@media(max-width:760px){.frontPage .costStudio{grid-template-columns:minmax(0,1fr);margin-top:24px}.costStudio .costPick>*{flex:1 1 auto;justify-content:center}}
+
+
+/* Release 24 · catalogue and member desk */
+.catalogTitle,.compareFees,.feeRow{display:flex;align-items:center;gap:14px}
+.frontPage .catalogTitle h2{margin:0}
+.frontPage .compareFees{gap:6px;padding:9px 12px;background:#e0f2ed;color:#075d57;font-size:13px;font-weight:650;border:1px solid #c1e6dd;border-radius:24px}
+.frontPage .compareFees:is(:hover,[aria-pressed=true]){background:#075c58;color:white}
+.frontPage .feeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feeGrid>p{grid-column:1/-1;margin:0 0 4px;line-height:1.55;font-size:14px}
+.frontPage .feeRow{display:grid;grid-template-columns:52px 1fr repeat(3,minmax(55px,.49fr)) 18px;gap:10px;text-align:left;background:white;color:#123550;padding:17px;border:1px solid #d7e4e6;border-radius:19px;font-size:16px;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px #0a3a4210}
+.feeRow .sketch{position:static;width:50px;height:50px;transform:none}
+.feeRow small{display:block;font:500 12px/1.65 system-ui;color:#526a7c}
+.feeRow strong,.feeRow>svg:last-child{color:#07655e}
+.kvNight .frontPage .feeRow{background:#112f43;color:white;border-color:#35516a}
+.kvNight .feeRow small,.kvNight .feeRow strong,.kvNight .feeRow>svg:last-child{color:#a5e3d6}
+.frontPage .findKey{font:600 12px system-ui;color:#526679;background:#f5f8f9;border:1px solid #d8e2e6;box-shadow:0 1px #cbd6dd;padding:4px 7px;border-radius:6px;white-space:nowrap}
+.frontPage .manor .serviceSearch:focus-within{box-shadow:0 0 0 4px #ffcb7899,0 14px 46px #00132155}
+.regPage .acHead>.rTools{margin:0;padding:0;gap:7px}
+.regPage .acHead>.rTools a{color:white}
+.regPage .acHead>.rTools :is(a,button){font-size:13px;padding:9px 13px}
+.regPage .memberHero{background:linear-gradient(103deg,#082e45 4%,#08384cf7 38%,#0a4857a6 95%),url('./varanasi.jpg') center 51%/cover;box-shadow:0 14px 35px -20px #12395277}
+.regPage .memberPass{background-color:#082e45b5;backdrop-filter:blur(9px)}
+.regPage .luxeNav{border-top:1px solid #7898a538;padding-top:6px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .frontPage .feeRow,.memberHero button,.frontPage .benefits button,.frontPage .category .service,.frontPage .category .sketch{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+ .frontPage .feeRow:hover,.frontPage .category .service:hover{transform:translateY(-3px);border-color:#75b9ad;box-shadow:0 14px 26px -12px #0c414738}
+ .frontPage .benefits button:hover,.memberHero button:hover{transform:translateY(-2px)}
+ .frontPage .category .service:hover .sketch{transform:rotate(-4deg) scale(1.06)}
+}
+@media(max-width:1050px){
+ .regPage .acHead{flex-wrap:wrap}
+ .regPage .acHead>.rTools{order:3;flex-basis:100%;margin-top:8px}
+ .frontPage .feeGrid{grid-template-columns:1fr}
+ .catalogTitle{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(max-width:760px){
+ .frontPage .findKey{display:none}
+ .frontPage .compareFees{font-size:12px;padding:6px 8px}
+ .regPage .acHead>.rTools :is(a,button){font-size:12px;padding:7px 9px;min-height:38px}
+ .frontPage .feeRow{grid-template-columns:repeat(3,1fr) 20px;gap:5px;padding:13px 16px;position:relative}
+ .frontPage .feeRow .sketch{position:absolute;left:12px;top:8px;width:34px;height:34px}
+ .feeRow b{grid-column:1/-1;padding:4px 0 9px 39px;border-bottom:1px solid #91bcbc55}
+}
+@media(max-width:480px){.regPage .acHead>.rTools :is(a,button) svg{display:none}}
+
+/* Shared dialogs keep their light paper surface even when the page is dark. */
+dialog:has(> .inside) {
+  color-scheme: light;
+  color: var(--ink);
+  --muted: #415e54;
+  --teal: #176249;
+  --line: #c5d8ce;
+}
+[data-look="evening"] dialog:has(> .inside) {
+  --muted: #42596b;
+  --teal: #124c78;
+  --line: #cbd9e3;
+}
+.reservation :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.reservation .summary .primary:disabled {
+  background: #dbe6ef;
+  color: #314b60;
+  opacity: 1;
+  cursor: not-allowed;
+}

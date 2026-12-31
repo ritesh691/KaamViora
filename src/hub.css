@@ -1,0 +1,366 @@
+.tools .bell {
+  position: relative;
+  width: 32px;
+  height: 40px;
+  color: var(--ink);
+}
+.bell b {
+  background: #b74418;
+  color: white;
+  min-width: 17px;
+  padding: 0 3px;
+  line-height: 17px;
+  border-radius: 10px;
+  font-size: 10px;
+  position: absolute;
+  right: -4px;
+  top: 0;
+}
+.hubHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-radius: 22px;
+  padding: 32px;
+  background:
+    radial-gradient(
+      circle at 78% 180%,
+      transparent 32%,
+      #ffffff10 32.2% 39%,
+      transparent 39.2% 44%,
+      #ffffff0a 44.2% 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(115deg, var(--deep), var(--teal));
+}
+.hubHero h2 {
+  font-size: clamp(24px, 3vw, 39px);
+  color: white;
+  margin-top: 6px;
+}
+.hubHero small {
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--sun);
+  font-size: 11px;
+}
+.hubHero button {
+  padding: 10px 17px;
+  border-radius: 26px;
+  background: var(--gold);
+  color: #102b44;
+}
+.hubTabs,
+.week,
+.times,
+.portfolioJobs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.hubTabs button,
+.week button,
+.times button {
+  padding: 13px 8px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+}
+.hubTabs button:hover,
+.week button:hover,
+.times button:hover {
+  border-color: var(--teal);
+}
+.hubTabs [aria-pressed='true'],
+.week [aria-pressed='true'],
+.times [aria-pressed='true'] {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+.times [aria-pressed='true'] small {
+  color: white;
+}
+.hub .columns,
+.columns.hub {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.hub .panel > svg {
+  background: var(--soft);
+  color: var(--teal);
+  padding: 11px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+.hub .panel > .primary:last-child,
+.hub .panel > .outline:last-child {
+  margin-top: auto;
+}
+.hub p {
+  line-height: 1.65;
+  font-size: 15px;
+}
+.hub summary,
+.portfolio summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--teal);
+  font-size: 14px;
+  padding: 9px 0;
+}
+.hub details p {
+  margin-bottom: 12px;
+}
+.historyRow {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.historyRow button.row {
+  text-align: left;
+}
+.eventRow {
+  gap: 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.eventRow span {
+  flex: 1;
+  font-size: 14px;
+}
+.eventRow.fresh {
+  background: var(--soft);
+  border-left: 4px solid var(--teal);
+}
+.portfolio {
+  border-block: 1px solid var(--line);
+}
+.portfolio .stack,
+.slotPicker .stack,
+.visitOptions.stack {
+  gap: 9px;
+  font-size: 14px;
+}
+.portfolio .stack {
+  padding: 7px 0 14px;
+}
+.portfolioJobs {
+  grid-template-columns: repeat(2, 1fr);
+}
+.portfolioJobs > div {
+  background: var(--soft);
+  text-align: center;
+  border-radius: 10px;
+  padding: 8px;
+}
+.portfolioJobs svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+  margin: auto;
+}
+.week {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.times {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.week button,
+.times button {
+  flex-direction: column;
+  font-size: 12px;
+  gap: 3px;
+  padding: 7px 0;
+  border-radius: 8px;
+}
+.times small {
+  font-size: 11px;
+}
+.visitOptions {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.visitOptions select {
+  min-height: 38px;
+  padding: 7px;
+}
+.visitOptions label.row {
+  cursor: pointer;
+}
+.reservation .summary {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  z-index: 1;
+  padding-bottom: 12px;
+}
+.reservation .summary details[open] {
+  max-height: 42vh;
+  overflow: auto;
+}
+.mockCode {
+  letter-spacing: 0.24em;
+  color: var(--ink);
+  background: white;
+  border-radius: 6px;
+  padding: 5px 8px;
+  margin-left: 10px;
+}
+.demoMap {
+  background: white;
+  border-radius: 13px;
+  padding: 10px;
+}
+.demoMap > svg {
+  display: block;
+  width: 100%;
+  max-height: 176px;
+}
+.demoMap .route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+.sampleSpeech {
+  background: var(--soft);
+  padding: 12px;
+  border-radius: 12px;
+}
+.sampleSpeech button {
+  color: var(--teal);
+  display: block;
+  font-size: 14px;
+  text-align: left;
+  min-height: 35px;
+}
+.sampleSpeech summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.sampleSpeech small {
+  margin-top: 8px;
+}
+@media (max-width: 1250px) and (min-width: 801px) {
+  .top nav {
+    gap: 14px;
+  }
+  .top nav button {
+    font-size: 13px;
+  }
+  .top nav button > svg {
+    display: none;
+  }
+  .top .tools {
+    gap: 7px;
+  }
+}
+@media (max-width: 1060px) and (min-width: 801px) {
+  .top .role > span:nth-child(2),
+  .top .role > svg,
+  .top .lang svg {
+    display: none;
+  }
+  .top .tools {
+    gap: 4px;
+  }
+  .top .brand {
+    font-size: 21px;
+  }
+  .top nav {
+    gap: 9px;
+  }
+  .top nav button {
+    font-size: 12px;
+  }
+  .top .role {
+    padding-left: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .hub .columns,
+  .columns.hub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hubTabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .hubHero {
+    padding: 21px;
+    gap: 12px;
+  }
+  .hubTabs button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .hub .choice {
+    font-size: 13px;
+  }
+  .hubHero button {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  .top .tools {
+    gap: 5px;
+  }
+  .top .wordmark {
+    gap: 5px;
+  }
+  .top nav button {
+    font-size: 10px;
+  }
+  .reservation .summary {
+    padding: 8px 0;
+    gap: 7px;
+  }
+  .summary summary {
+    padding: 4px;
+  }
+}
+@media (max-width: 378px) {
+  .top .brand {
+    font-size: 18px;
+  }
+  .top .brand svg {
+    width: 25px;
+  }
+  .top .wordmark {
+    gap: 3px;
+  }
+  .top .tools {
+    gap: 3px;
+  }
+  .tools .bell {
+    width: 26px;
+  }
+  .top .role {
+    padding-left: 4px;
+  }
+  .top .avatar {
+    width: 29px;
+    height: 29px;
+  }
+  .top .demoFlag {
+    font-size: 7px;
+    padding: 2px;
+  }
+  .hubTabs button {
+    font-size: 12px;
+  }
+  .hub .choice {
+    flex-wrap: wrap;
+  }
+  .top nav button {
+    font-size: 9px;
+  }
+}

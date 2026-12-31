@@ -1,0 +1,90 @@
+.kvLoad{margin:40px auto;width:min(90%,960px);padding:20px}
+.kvLoad:after{content:"";display:block;margin-top:20px;border-radius:20px;height:210px;background:linear-gradient(115deg,#dbe7ef 35%,#eff5fb 50%,#dbe7ef 65%);background-size:250% 100%}
+@media(prefers-reduced-motion:no-preference){
+ .kvLoad:after{animation:kvShimmer 1.3s infinite}
+ @keyframes kvShimmer{to{background-position:-170% 0}}
+ .manor .riverFilm{animation:kvFocus 1.2s ease-out}
+ @keyframes kvFocus{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+}
+.regPage .kvTheme,header .wordmark .kvTheme{width:38px;height:38px;border-radius:50%;border:1px solid #bbcfdf;color:#194f72;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.kvAdvice,.kvCode,.kvRange,.kvOptions,.kvCompare{display:grid;gap:12px;align-items:center;min-width:0}
+.kvAdvice{background:#f1f7fb;border:1px solid #dce8ef;padding:19px;border-radius:17px}
+.kvAdvice input[type=search],.kvCode input{width:100%;border:1px solid #bad1e1;border-radius:12px;padding:12px;font:inherit;font-size:16px;background:white}
+.kvAdvice small,.kvRow small,.kvOptions small,.regNotice small{display:block;font-size:14px}
+.kvAdvice input[type=range]{accent-color:#117160;width:100%}
+.kvRange{grid-template-columns:1.6fr 1fr;border-top:1px solid #c9dae6;padding-top:14px}
+.kvRange b{font-size:19px;color:#0b6055}
+.kvOptions{grid-template-columns:1fr 1fr}
+.kvOptions small{grid-column:1/-1}
+.kvOptions button{border:1px solid #b8cbdb;border-radius:13px;padding:12px;background:white;white-space:normal}
+.regPage :is(.kvOptions,.kvAdvice,.regListing) button[aria-pressed=true]{background:#085c55;color:white}
+.kvCompare{grid-template-columns:1fr 2fr 1fr}
+.kvCompare progress{accent-color:#078571;width:100%;height:20px}
+.kvCompare strong{text-align:right;font-size:19px}
+.kvCode{grid-template-columns:minmax(0,1fr) auto;margin-block:9px;align-items:end}
+.kvRow{padding:12px 0;border-top:1px solid #d6e2ec}
+.regPage .kvPrivacy:not([open]){display:block;padding:18px 25px}
+.regPage :is(.kvPrivacy,.kvOverview) summary{font-weight:650;cursor:pointer;color:#184871;min-height:32px}
+.kvPrivacy summary svg,.kvOverview summary svg{vertical-align:middle;margin-inline:5px}
+.regPage .kvDock{display:none}
+.regBanner{position:relative;isolation:isolate;overflow:hidden}
+.regBanner:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c304bf5,#103652af),url('./varanasi.jpg') center 59%/cover;z-index:-1}
+.regPage .regBanner .outline{background:#133652ad}
+.regPage .regBanner .outline:hover{background:white;color:#163f65}
+.regPage .acHead{flex-wrap:wrap}
+.regPage .regListing .regActions button{white-space:normal}
+.regPage .regPanel,.regPage .regListing{min-width:0}
+.regPage .regListing .regActions{gap:6px}
+.regPage .regListing .outline{margin-top:0}
+.regPage .regListing{gap:12px}
+.regPage .kvPrivacy p{margin:12px 0}
+.regPage .kvOverview summary{padding-block:6px}
+.regPage .regPanel details[open] summary{margin-bottom:10px}
+@media(prefers-reduced-motion:no-preference){
+ .regPage button,.regPage .regListing,.regPage .spMetrics>div,header .kvTheme{transition:transform .2s,box-shadow .2s,background-color .2s}
+ .regPage details[open]>:not(summary),.regPage .svReserve,.regPage .regBanner,.heroText{animation:kvSlide .4s ease-out}
+ .regPage .svTrack i{transition:background .4s}
+ @keyframes kvSlide{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @media(hover:hover){
+  .regPage :is(.primary,.outline,.regListing,.spMetrics>div):hover,header .kvTheme:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0b365516}
+  .regPage button:active{transform:translateY(1px)}
+ }
+}
+@media(max-width:760px){
+ .kvRange,.kvCode,.kvOptions{grid-template-columns:minmax(0,1fr)}
+ .kvCompare{grid-template-columns:1fr auto}
+ .kvCompare progress{grid-row:2;grid-column:1/-1}
+ .regPage .regDesk{padding-bottom:70px}
+ .regPage .kvDock{position:fixed;inset:auto 0 0;display:flex;justify-content:space-around;gap:4px;background:white;box-shadow:0 -4px 20px #09284615;z-index:20;padding:6px 5px calc(6px + env(safe-area-inset-bottom))}
+ .kvDock button{flex-direction:column;gap:4px;min-height:46px;font-size:12px;flex:1;color:#174267}
+ .regPage .regDesk *{scroll-margin-bottom:92px}
+ .regPage .acHead .kvTheme,header .wordmark .kvTheme{width:30px;height:30px}
+ .regPage .kvAdvice{padding:13px}
+ .regPage .regListing .regActions button{min-height:43px;font-size:13px;padding:8px}
+}
+@media(max-width:460px){header .wordmark .kvTheme{width:26px;height:30px;border:0;background:transparent}}
+html.kvNight{color-scheme:dark;background:#0b1724;color:#eaf4fc;--line:#334860;--teal:#66d6bd;--muted:#bcd1df}
+.kvNight :is(body,.accessPage,.frontPage,main.shell){background:#0b1724;color:#edf5ff}
+.kvNight :is(.regPanel,.regListing,.regEntry,.spCase,.spInbox,.regPage .kvDock,.acGrid,.acCard,.svListing,.card,header,.panel,.dialog,footer){background:#13273a!important;color:#edf5ff;border-color:#34516b}
+.kvNight .regPage :is(.kvAdvice,.kvOptions button,.kvRow,.regNotice,.regState,.svAvailability,.spStatus,.spStars,.spLog,.spLog .theirs,.regEvent>span,.svReserve,.svBill,.svQuote,.svIncome,.regTabs,.spMetrics>div,.spToggle span,.acRoles button,.acRoles button>span:last-child,.regError){background:#1a364b;color:#e4f3ff;border-color:#385975}
+.kvNight .regPage :is(h1,h2,h3,b,strong,dt,dd,label,summary,p,small,a,.svInfo span,.regFoot,.kvDock button,.spToggle,.spRead,.spNotice,.regEntry details,.spNotice.seen span){color:#e4f3ff}
+.kvNight .regPage :is(input:not([type=checkbox]),select,textarea,.outline,.spFast button,.kvTheme){color:#edf7ff;background:#102033;border-color:#55728b}
+.kvNight .regPage :is(.regTabs,.kvAdvice,.kvOptions,.acRoles,.regListing) button[aria-pressed=true],.kvNight .regPage .primary{background:#146557;color:white;border-color:#64d5bb}
+.kvNight .regPage .regError{color:#ffccae}
+.kvNight .regPage button:not(.primary):not(.outline){color:#d6efff}
+.kvNight .regPage .kvRange b,.kvNight .regPage .svWallet{color:#80e4cf}
+.kvNight .regPage :is(.outline,.regListing .outline,.regBanner .outline):hover{background:#22618a;color:#fff}
+.kvNight .regPage .acStory p{color:#fff}
+.kvNight .regPage .acRoles button>span:last-child{color:#fff}
+.kvNight .regPage .regListing .outline[aria-pressed=true]{color:#88efce}
+.kvNight .regPage .regFoot button{color:#ffc5b5}
+.kvNight :is(header,footer) :is(button,a,.brand,small){color:#e9f5ff}
+.kvNight header .wordmark :is(.kvTheme,.demoFlag),.kvNight header nav [aria-current],.kvNight header nav button:hover{background:#215374!important;color:white!important}
+.kvNight header nav,.kvNight .frontPage .benefits,.kvNight .frontPage .popular{background:#14293e!important}
+.kvNight .frontPage :is(.benefits,.popular) :is(button,strong,span,small),.kvNight .frontPage .category :is(small,span,strong,button),.kvNight .frontPage .popular{color:#e8f4ff!important}
+.kvNight .frontPage .benefits svg{color:#9dd7ff!important}
+.kvNight .frontPage .category .card{background:#1b374e!important}
+.kvNight .manor :is(input,select),.kvNight .frontPage .benefits button:hover{background:white;color:#153854!important}
+.kvNight header .tools .avatar{color:#153854}
+@media(max-width:460px){header .wordmark{gap:3px}header .wordmark .brand{font-size:18px}header .top{gap:4px}header .tools{gap:6px}}
+.kvNight .frontPage :is(h2,h3),.kvNight main.shell :is(h1,h2,h3){color:#ecf7ff}

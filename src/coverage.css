@@ -1,0 +1,142 @@
+.manor .serviceSearch .areaButton {
+  padding: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  min-height: 44px;
+  justify-content: start;
+  padding-right: 46px;
+  text-align: left;
+  flex: none;
+}
+.manor .serviceSearch .areaButton:hover { background: transparent; }
+.manor .serviceSearch .areaButton svg { display: block; }
+.areaButton > span { min-width: 0; }
+.areaButton strong {
+  display: block;
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 155px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.areaButton small {
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.areaButton:hover strong { color: var(--accent); }
+.coverage.stack { gap: 16px; }
+.rangePicker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  gap: 2px;
+  padding: 4px;
+  margin-top: 8px;
+}
+.rangePicker button {
+  min-height: 40px;
+  color: var(--ink);
+  border-radius: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.rangePicker button:hover { background: white; }
+.rangePicker button[aria-pressed=true] {
+  color: white;
+  background: var(--teal);
+  box-shadow: 0 2px 6px #071d3124;
+}
+.coverageStats { display: flex; gap: 6px 12px; justify-content: space-between; flex-wrap: wrap; font-size: 14px; }
+.coverageStats > strong::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  content: '';
+  border-radius: 50%;
+  background: #07865b;
+  box-shadow: 0 0 0 4px #07865b14;
+  margin: 0 9px 2px 3px;
+}
+.coverageStats details { margin: 0; }
+.coverageStats details[open] { flex-basis: 100%; }
+.coverageStats summary { color: var(--teal); cursor: pointer; }
+.coverageStats .between { padding: 7px 1px; border-bottom: 1px solid var(--line); }
+.coverageStats .between span { color: var(--muted); }
+.bookingRange .rangePicker button { font-size: 13px; min-height: 35px; }
+.bookingRange .rangePicker { margin-top: 4px; }
+.bookingRange small { color: var(--ink); font-weight: 600; }
+.match .choices small { overflow-wrap: anywhere; }
+.match .choices .avatar { flex-shrink: 0; }
+.context .location select { text-overflow: ellipsis; }
+@media(max-width:960px) {
+  .manor .serviceSearch .areaButton { padding-right: 33px; }
+  .areaButton strong { max-width: 115px; }
+}
+@media(max-width:720px) {
+  .manor .serviceSearch .areaButton { padding-right: 26px; min-height: 40px; }
+  .areaButton strong { font-size: 13px; max-width: 86px; }
+  .areaButton small { font-size: 11px; }
+  .rangePicker button, .bookingRange .rangePicker button { font-size: 12px; min-height: 40px; }
+  .coverageStats { font-size: 13px; }
+}
+@media(max-width:370px) {
+  .manor .serviceSearch .areaButton { padding-right: 18px; }
+  .areaButton strong { max-width: 70px; }
+  .areaButton small { font-size: 10px; }
+  .manor .serviceSearch .areaButton svg:first-child { display: none; }
+  .rangePicker button, .bookingRange .rangePicker button { font-size: 11px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .rangePicker button:active { transform: scale(.95); }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .manor::after, .category .service::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    content: '';
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .manor::after {
+    background:
+      radial-gradient(circle at var(--light-x) var(--light-y), transparent 14px, #ffdf9d9c 15px, transparent 16px),
+      radial-gradient(260px circle at var(--light-x) var(--light-y), #ffdc9129, transparent);
+    z-index: -1;
+  }
+  .category .service::after {
+    background: radial-gradient(150px circle at var(--light-x) var(--light-y), #ffffffba, transparent);
+    z-index: -1;
+  }
+  .category .service { isolation: isolate; }
+  .manor[data-lit]::after, .category .service[data-lit]::after { opacity: 1; }
+  .category .service .sketch, .popular .sketch {
+    transition: transform .42s cubic-bezier(.2,.78,.2,1), translate .16s ease-out, filter .32s ease;
+  }
+  .category .service[data-lit] .sketch, .popular[data-lit] .sketch {
+    translate: var(--drift-x) var(--drift-y);
+    transform: rotate(-5deg) scale(1.09);
+    filter: drop-shadow(1px 9px 6px #162e4924);
+  }
+  .category .service[data-lit] {
+    box-shadow: 0 18px 30px -18px #0a244c48, inset 0 1px 0 #ffffffdc;
+    border-color: color-mix(in srgb, var(--ink) 18%, white);
+  }
+  .frontPage .popular[data-lit], .pick[data-lit], .benefits button[data-lit] {
+    background-image: radial-gradient(circle at var(--light-x) var(--light-y), color-mix(in srgb, var(--gold) 18%, transparent), transparent 140px);
+  }
+  .manor .serviceSearch .primary svg, .manor .areaButton svg, .benefits button svg:first-child, header nav button svg {
+    transition: transform .3s cubic-bezier(.15,.8,.3,1);
+  }
+  .manor .serviceSearch .primary:hover svg { transform: translateX(4px); }
+  .manor .areaButton:hover svg:first-child, header nav button:hover svg { transform: translateY(-2px); }
+  .benefits button[data-lit] svg:first-child { transform: translateY(-2px) scale(1.09); }
+  .category .heart:hover { transform: scale(1.13); }
+}
