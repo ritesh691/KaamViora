@@ -6,7 +6,15 @@
 
 @import './coverage.css';
 
-.frontPage .hero.manor { overflow: hidden; }
+.frontPage .hero.manor::before { border-radius: inherit; }
+.frontPage .hero.manor:has(.suggest) { z-index: 5; }
+.kvNight .frontPage .serviceSearch, .kvNight .frontPage .suggest { --muted: #415767; }
+.kvNight #services .library { color: var(--ink); background: var(--soft); }
+.kvNight #services .library[aria-pressed=true] { color: white; background: #215374; }
+.kvNight #services .heart { color: #e8f4ff !important; background: #153854; }
+.kvNight #services .heart[aria-pressed=true] { color: #ad2031 !important; background: #fff1ec; }
+.frontPage .serviceHeading { flex-wrap: wrap; gap: 12px; }
+.frontPage .serviceSearch input { min-width: 0; }
 .frontPage .manor p { max-width: 410px; }
 .top .tools .palette, .top .tools .lang, header .top .wordmark .kvTheme {
   min-width: 40px;

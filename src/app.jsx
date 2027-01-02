@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  ArrowRight, ArrowUpRight, Check, Heart, LayoutGrid, SlidersHorizontal,
   CheckCircle2, ChevronRight, HeartHandshake, Languages, Lightbulb,
   Palette, ReceiptIndianRupee, ShieldCheck, SunMedium, X,
 } from 'lucide-react'
@@ -11,6 +12,15 @@ import './brand.css'
 import './premium.css'
 import { Theme } from './Theme.jsx'
 import poster from './varanasi.jpg'
+
+import { services, charges } from './catalog.js'
+import { ServiceSearch } from './ServiceSearch.jsx'
+import { serviceMatches } from './intent.js'
+import { PriceOptions } from './Pricing.jsx'
+import { Sketch } from './illustrations.jsx'
+import { Finder } from './helpers.jsx'
+
+const rs = (n) => '₹' + n.toLocaleString('en-IN')
 
 function Logo() {
   return (
@@ -61,6 +71,28 @@ function Dialog({ title, close, children }) {
   )
 }
 
+function CostStudio({t,hi,begin}){
+ const [service,pick]=useState(3),[only,inspect]=useState(false),[parts,budget]=useState(200)
+ const bill=charges({service,inspection:only}),extra=only?0:parts
+ return <section className="costStudio">
+ <div><span><ReceiptIndianRupee size={17}/>{t('Price planner','शुल्क कैलकुलेटर')}</span>
+ <h2>{t('What could it cost?','कितना खर्च आ सकता है?')}</h2>
+ <div className="costPick">
+ <select aria-label={t('Estimate service','अनुमान की सेवा')} value={service} onChange={e=>pick(+e.target.value)}>{services.map((s,i)=><option key={i} value={i}>{s[+hi]}</option>)}</select>
+ <button aria-pressed={only} onClick={()=>inspect(!only)}>{only&&<Check size={16}/>}{t('Just an inspection','सिर्फ़ जाँच')}</button></div>
+ <label>{t('Example parts budget','सामग्री का उदाहरण बजट')} · ₹{extra}
+ <input type="range" disabled={only} min="0" max="2000" step="50" value={extra} onChange={e=>budget(+e.target.value)}/></label>
+ <small>{only?t('A repair would need a separate booking.','मरम्मत के लिए अलग बुकिंग चाहिए।'):t('Your budget is an example. Workers must get approval before adding parts.','बजट केवल उदाहरण है। सामग्री जोड़ने के लिए आपकी स्वीकृति चाहिए।')}</small>
+ </div>
+ <aside>
+ <div><span>{t('Labour','श्रम')}</span><b>₹{bill.labour}</b></div>
+ <div><span>{t('Visit and inspection','आने और जाँच का शुल्क')}</span><b>₹{bill.visit}</b></div>
+ <div><span>{t('Example materials','उदाहरण सामग्री')}</span><b>₹{extra}</b></div>
+ <div aria-live="polite"><span>{t('Example total','उदाहरण कुल')}</span><strong>₹{bill.total+extra}</strong></div>
+ <button onClick={()=>begin(service,only)}>{t('Review base estimate','मूल अनुमान देखें')} · ₹{bill.total}<ArrowRight size={16}/></button>
+ </aside></section>
+}
+
 function App() {
   const [hi, setHi] = useState(() => localStorage.lang === 'hi')
   const [modal, open] = useState('')
@@ -80,12 +112,81 @@ function App() {
     localStorage.lang = document.documentElement.lang
   }, [hi])
 
+  const [query, search] = useState('')
+  const [example, setExample] = useState(1)
+  const [inspection, setInspection] = useState(false)
+  const svc = i => services[i][+hi]
+  function start(i, only = false) {
+    setExample(i)
+    setInspection(only)
+    open('pricing')
+  }
+  const [saved, save] = useState(() =>
+    JSON.parse(localStorage.getItem('seva-favorites') || '[]'),
+  )
+  const [prices, compareFees] = useState(false)
+  const [scope, setScope] = useState('all'),
+    [order, setOrder] = useState('default')
+  function favorite(i) {
+    const items = saved.includes(i)
+      ? saved.filter((v) => v !== i)
+      : [...saved, i]
+    save(items)
+    localStorage.setItem('seva-favorites', JSON.stringify(items))
+  }
+
+  const literalMatches = services
+    .map((s, i) => i)
+    .filter((i) =>
+      query
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .every((word) =>
+          (
+            [
+              services[i][0],
+              services[i][1],
+              services[i][3],
+              services[i][4],
+              [
+                'electrician बिजली मिस्त्री',
+                'plumber leaky dripping नलसाज़',
+                'cleaner सफाई',
+                'air conditioner एसी',
+                'carpenter बढ़ई',
+                'painter पेंटर',
+                'gardener माली',
+                'washing machine fridge',
+              ][i],
+            ].join(' ') + ([0, 1, 3, 4, 7].includes(i) ? ' repair' : '')
+          )
+            .toLowerCase()
+            .includes(word),
+        ),
+    )
+  const serviceList = literalMatches.length ? literalMatches : serviceMatches(query)
+  const filtered = serviceList
+    .filter(
+      (i) =>
+        scope === 'all' ||
+        (scope === 'saved' && saved.includes(i)) ||
+        (scope === 'budget' && charges({ service: i }).total <= 350),
+    )
+    .sort((a, b) => order === 'price' ? services[a][2] - services[b][2] : a - b)
+  function reset() {
+    search('')
+    setScope('all')
+    setOrder('default')
+  }
+
   const subtitle = t(
     'Synthetic demo • No real dispatch, payment or GPS',
     'केवल अभ्यास के लिए • वास्तविक सेवा, भुगतान या GPS उपलब्ध नहीं हैं।',
   )
   const titles = {
     verifyInfo: t('Worker verification', 'सेवाकर्मी सत्यापन'),
+    filter: t('Filters', 'फ़िल्टर'),
     pricing: t('See the price breakdown', 'कीमत का विवरण'),
     film: t('Varanasi ghats', 'वाराणसी के घाट'),
     palette: t('Choose a colour palette', 'रंग चुनें'),
@@ -143,6 +244,14 @@ function App() {
                 'घर और समुदाय की ज़रूरतों के लिए स्थानीय सेवाएँ बुक करें।',
               )}
             </p>
+            <ServiceSearch
+              matches={serviceList}
+              {...{ t, hi, svc, query, start }}
+              update={value => {
+                search(value)
+                setScope('all')
+              }}
+            />
           </div>
           <RiverFilm t={t} motion={filmMotion} onCredits={() => open('film')} />
         </div>
@@ -168,13 +277,116 @@ function App() {
             </button>
           ))}
         </div>
+        <section id="services">
+          <div className="between serviceHeading">
+            <div className="catalogTitle"><h2>
+              {query
+                ? t('Search results', 'परिणाम')
+                : t('Explore services', 'सेवाएँ खोजें')}
+            </h2>
+            <button type="button" className="compareFees" aria-pressed={prices} aria-controls="catalogView" onClick={()=>compareFees(!prices)}>
+              {prices?<LayoutGrid size={16}/>:<ReceiptIndianRupee size={16}/>}
+              {prices?t('Card view','कार्ड देखें'):t('Compare fees','शुल्क की तुलना')}
+            </button></div>
+            <div className="row">
+              <button
+                className="library"
+                aria-label={t('Saved services', 'पसंदीदा सेवाएँ')}
+                aria-pressed={scope === 'saved'}
+                onClick={() => setScope(scope === 'saved' ? 'all' : 'saved')}
+              >
+                <Heart
+                  size={17}
+                  fill={scope === 'saved' ? 'currentColor' : 'none'}
+                />
+                <span>{t('Saved', 'पसंदीदा')}</span> {saved.length || ''}
+              </button>
+              <button
+                className="library"
+                aria-pressed={
+                  order !== 'default' || !['all', 'saved'].includes(scope)
+                }
+                onClick={() => open('filter')}
+              >
+                <SlidersHorizontal size={16} />
+                {t('Filters', 'फ़िल्टर')}
+              </button>
+            </div>
+          </div>
+          {(scope !== 'all' || order !== 'default' || query) && (
+            <div className="between">
+              <small>
+                {filtered.length} {t('services', 'सेवाएँ')} ·{' '}
+                {scope === 'saved'
+                  ? t('Saved', 'पसंदीदा')
+                  : scope === 'budget'
+                    ? '≤ ₹350'
+                    : t('All', 'सभी')}
+              </small>
+              <button
+                className="link"
+                onClick={reset}
+              >
+                {t('Reset all', 'रीसेट')} <X size={15} />
+              </button>
+            </div>
+          )}
+          <div id="catalogView" className={prices?'feeGrid':'services'}>
+            {prices && filtered.length>0 && <p>{t('Each estimate includes one visit. Parts cost extra only if you approve the quote.','हर अनुमान में एक विज़िट शामिल है। पुर्ज़ों का अलग शुल्क आपकी मंज़ूरी के बाद ही जुड़ेगा।')}</p>}
+            {prices?filtered.map(i=>{
+              const bill=charges({service:i})
+              return <button className="feeRow" key={i} onClick={()=>start(i)}>
+                <Sketch i={i}/><b>{svc(i)}</b>
+                <span><small>{t('Labour','सेवा')}</small>{rs(bill.labour)}</span>
+                <span><small>{t('Visit','विज़िट')}</small>{rs(bill.visit)}</span>
+                <strong><small>{t('Estimate','अनुमान')}</small>{rs(bill.total)}</strong>
+                <ArrowUpRight size={18}/>
+              </button>
+            }):filtered.map((i) => (
+              <div className="category" key={i} data-service={i}>
+                <button className="card service" onClick={() => start(i)}>
+                  <Sketch i={i} />
+                  <strong>{svc(i)}</strong>
+                  <small>
+                    {rs(charges({service:i}).total)} {t('estimate', 'अनुमान')}
+                  </small>
+                </button>
+                <button
+                  className="heart"
+                  aria-label={t('Save ', 'सहेजें ') + svc(i)}
+                  aria-pressed={saved.includes(i)}
+                  onClick={() => favorite(i)}
+                >
+                  <Heart
+                    size={16}
+                    fill={saved.includes(i) ? 'currentColor' : 'none'}
+                  />
+                </button>
+              </div>
+            ))}
+          </div>
+          {!filtered.length && (
+            <div className="card panel center">
+              {scope === 'saved'
+                ? t(
+                    'Use the heart on a service to save it here.',
+                    'सेवा को सहेजने के लिए दिल दबाएँ।',
+                  )
+                : t(
+                    'No match. Try “tap”, “fan” or “office”.',
+                    'नल या पंखा खोजें।',
+                  )}
+            </div>
+          )}
+        </section>
+        {!query && scope === 'all' && <CostStudio t={t} hi={hi} begin={start} />}
         <footer>
           <Logo />
           <small>{subtitle}</small>
         </footer>
       </main>
       {modal && (
-        <Dialog title={titles[modal]} close={() => open('')}>
+        <Dialog key={modal} title={titles[modal]} close={() => open('')}>
           {modal === 'film' && <FilmCredits t={t} motion={filmMotion} />}
           {modal === 'palette' && (
             <div className="stack">
@@ -221,13 +433,38 @@ function App() {
               </p>
             </div>
           )}
+          {modal === 'filter' && (
+            <div className="stack">
+              <label>
+                {t('Show services', 'सेवाएँ दिखाएँ')}
+                <select value={scope} onChange={e => setScope(e.target.value)}>
+                  <option value="all">{t('All', 'सभी')}</option>
+                  <option value="saved">{t('Saved', 'पसंदीदा')}</option>
+                  <option value="budget">≤ ₹350</option>
+                </select>
+              </label>
+              <label>
+                {t('Sort by', 'क्रम चुनें')}
+                <select value={order} onChange={e => setOrder(e.target.value)}>
+                  <option value="default">{t('Default', 'सामान्य क्रम')}</option>
+                  <option value="price">{t('Lowest price first', 'सबसे कम कीमत पहले')}</option>
+                </select>
+              </label>
+              <button className="primary" onClick={() => open('')}>
+                {t('Show results', 'परिणाम दिखाएँ')} ({filtered.length})
+              </button>
+            </div>
+          )}
           {modal === 'pricing' && (
-            <p>
-              {t(
-                'The estimate includes one hour of service and the ₹50 visit fee. Inspection alone costs ₹50.',
-                'अनुमान में एक घंटे की सेवा और ₹50 का विज़िट शुल्क शामिल है। केवल जाँच का शुल्क ₹50 है।',
-              )}
-            </p>
+            <div className="stack">
+              <label>
+                {t('Service', 'सेवा')}
+                <select value={example} onChange={e => setExample(+e.target.value)}>
+                  {services.map((_, i) => <option key={i} value={i}>{svc(i)}</option>)}
+                </select>
+              </label>
+              <PriceOptions service={example} inspection={inspection} change={setInspection} t={t} />
+            </div>
           )}
           {modal === 'fair' && (
             <div className="stack">
@@ -245,14 +482,7 @@ function App() {
               </p>
             </div>
           )}
-          {modal === 'guide' && (
-            <p>
-              {t(
-                'If you know the repair you need, choose service and a visit. If you need a diagnosis first, choose inspection only.',
-                'अगर आपको पता है कि क्या ठीक कराना है, तो सेवा और विज़िट चुनें। अगर पहले जाँच की ज़रूरत है, तो केवल निरीक्षण चुनें।',
-              )}
-            </p>
-          )}
+          {modal === 'guide' && <Finder {...{ t, svc, start, hi }} />}
         </Dialog>
       )}
     </>

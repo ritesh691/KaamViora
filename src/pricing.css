@@ -1,0 +1,27 @@
+.feeOptions{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--soft);display:grid;gap:10px;min-width:0}
+.feeOptions>b{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--deep)}
+.feeOptions>[role=group]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.feeOptions>[role=group] button{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;background:white;color:var(--deep);border-radius:12px;padding:10px;border:1px solid var(--line);font-size:13px;line-height:1.45}
+.feeOptions>[role=group] button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.feeOptions>[role=group] strong{font-size:18px;color:inherit}
+.feeOptions p,.extraNote,.finderHint{font-size:13px;line-height:1.55;margin:0;color:var(--deep)}
+.extraNote,.feeOptions .extraNote{border-left:3px solid #e6a439;padding:7px 10px;background:#fff6de;border-radius:0 8px 8px 0;color:#543712}
+.feeOptions:lang(hi) p,.extraNote:lang(hi),.finderHint:lang(hi){font-size:14px;line-height:1.6}
+.jobQuote summary{font-size:14px;cursor:pointer;font-weight:650;color:var(--teal)}
+.jobQuote details[open] summary,.jobQuote details p{margin-bottom:10px}
+.jobQuote span{overflow-wrap:anywhere;min-width:0}
+.reservation .summary .feeCaption{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--deep);margin:0}
+.reservation .summary:has(.feeCaption){row-gap:6px}
+.finderPick .choice{width:100%;display:flex;gap:10px;justify-content:space-between;padding:13px;text-align:left}
+.finderPick .choice span{flex:1;min-width:0}
+.finderPick .choice b{flex-shrink:0}
+.finderPick .choice small{line-height:1.5;margin-top:3px}
+.finderPick .finderSamples{display:flex;gap:7px;flex-wrap:wrap}
+.finderPick .finderSamples button{border:1px solid var(--line);padding:7px 12px;border-radius:16px;color:var(--teal);background:white;font-size:13px;min-height:38px}
+.finderPick .finderSamples button:hover{background:var(--soft)}
+.finderPick .finderHint{padding:12px;background:var(--soft);border-radius:12px}
+.vPlanScroll .feeOptions{padding:11px;margin:10px 0}
+.vPlanScroll .feeOptions p{margin:0}
+.vService>b{white-space:nowrap}
+@media(max-width:410px){.feeOptions>[role=group] button{font-size:12px;padding:8px}.finderPick .choice b{max-width:42%;white-space:normal}}
+@media(max-height:560px){.reservation .summary:has(.feeCaption){position:static}}
